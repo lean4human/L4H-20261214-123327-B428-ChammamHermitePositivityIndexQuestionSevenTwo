@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "de5222a1f81820bd5c69d87ac34f1fb712c87de3aa38ae18af9c614fcc8be7df",
-      "source": {
-        "revision": "05e1b1e1086d545958144afdfdd64c42b28ae45f",
-        "path": "README.md",
-        "sha256": "ba07077e9b1c8e9051827d9909ec95507117e5039e565c425b4bbff7c3323ed0",
-        "authors": [
-          "Wathek Chammam"
-        ],
-        "locator": "arXiv:2611.33244v1, Section 7, full Question 7.2, printed page 9 and PDF page 9. Definitions in Sections 1, 2 and 4.",
-        "prior_credit": "Wathek Chammam posed all three clauses. The paragraph preceding Question 7.2 credits R. Sfaxi, reference 12, for the interval assertion. Proposition 4.2 and Theorem 7.1 of the preprint credit R. Sfaxi and F. Marcellán, reference 13, Proposition 4.2, for strict positive-definiteness at one and two. Chammam rules out positivity above five and at integers from three onward. The reported finite Hankel checks constrain specific exponents. The pinned Trureturing theorem gives a full formal solution of all three clauses. The full texts of references 12 and 13 and historical priority for the full answer have yet to be checked."
-      },
       "reading": {
         "en": {
           "statement": "> Question 7.2. What is the exact value of $\\operatorname{Ind}_p(H)$? Is $I_p(H)$ an interval, and is $H^\\lambda$ positive-definite for all $\\lambda\\in(0,2]$?\n\nThe formalized answer gives the exact index, the entire positivity set, and the entire set of strictly positive-definite powers among positive real exponents.\n\n$$\n\\operatorname{Ind}_p(H)=2,\\qquad I_p(H)=[0,2],\\qquad I_{pd}(H)=(0,2].\n$$",
@@ -35,7 +23,43 @@
           "title": "Chammam 第 7.2 题的 Hermite 正性指数",
           "value": "针对固定的归一化 Hermite 泛函，同一定理给出确切的正性指数，并解答实指数的正性区间与严格正定性两问。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "H(1)=1。零指数是零点取值，进入弱正性集，且非零多项式 X 的平方在这里取零。指数 2 同时属于两个集合。负指数由两种集合定义排除，任意大于 2 的实指数因存在负平方值而排除。",
+        "correspondence": {
+          "conclusion": "正性指数在扩展实数中等于 2，正性集合为闭区间 [0,2]，正实指数中严格正定的集合为 (0,2]。第二项给区间性，第三项涵盖所有大于零且不超过二的实指数。",
+          "correspondence": "五个定义片段固定泛函、幂和判断标准，三个原文子问分别对应最后三项。第三问的肯定答案结合零指数的正性和第一问的指数值即可推出这两个集合等式。严格正性推出弱正性，故若任何大于 2 的实指数具有正性，就与上确界等于 2 矛盾。两个精确集合等式也直接给出第二、第三问的肯定答案。",
+          "definitions": "冻结 README 第 19–39 行及 Target 第 6–29 行定义归一化 Hermite 矩、普通形式矩级数的实 Cauchy 幂、弱正性集合、严格正定性集合及扩展实数上确界。论文定义对应第 1 页、第 2 页引理 2.1、第 3 页引理 2.3 及第 4 页第 4 节。 https://arxiv.org/pdf/2611.33244v1#page=1 https://arxiv.org/pdf/2611.33244v1#page=2 https://arxiv.org/pdf/2611.33244v1#page=3 https://arxiv.org/pdf/2611.33244v1#page=4",
+          "hypotheses": "泛函固定为归一化 Hermite 泛函。矩遍历全体自然数次数，Cauchy 幂取任意实指数。正性测试限于非负实指数并量化全部实多项式。严格正定性限于正实指数并量化所有非零实多项式。",
+          "reviewer": "site-review-uleRKr1fEJkcs9VbJP2ux2j71XTSI7ochSzmFKz1kPI",
+          "scope": "核对冻结的英文题面、登记中英题面及原文三问、定义域、量词、端点和归功。作用域是固定 H。第 7.4 题另行量化一般归一化泛函。对 Target、上游声明及 Solution.lean 作静态语义核对。原题开放状态按其第一版记录。",
+          "source_statement": "Wathek Chammam 的 arXiv:2611.33244v1，2026 年 11 月 24 日，第 7 节第 7.2 题，PDF 第 9 页及印刷第 9 页。冻结 README 第 5 行保留三个子问，第 10 行给出完整答案，第 15 行给出出处。 https://arxiv.org/pdf/2611.33244v1#page=9"
+        },
+        "dependencies": "冻结 Target 导入 Mathlib 的多项式基底、EReal 运算、自然数阶乘和形式对数。实施件 Solution.lean 另导入固定 Trureturing 声明，借逐系数相等和单项式基底外延性传递上游结果。 https://github.com/the-omega-institute/trureturing/blob/36d08f2647d42bd3aa000dcbd533765ae16f0fcf/D5/S3/Analytic/ChammamHermiteIndex.lean#L331-L339",
+        "domains": "自然数用于矩的次数和奇偶分支，实数用于矩、指数、系数及多项式的测值。多项式系数是实数。正性与严格正定集合的元素都是实数，正性指数在扩展实数中。",
+        "evidence": {
+          "audit_sha256": "4f94fa5d1fdbab6d9a237f0408e18c23a0ee56f3cd94eaf45913677c6510053a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1b76bb9876ab19861bdf18ad4d166d06d9ba1bba63213e11488ac1f078b86ee9"
+        },
+        "nonvacuity": "指数 1 和 2 的严格正定性均由原文记录。指数 6 在非零多项式 X²−3 的平方上取 −3/4，提供一个显式失败例。零多项式在弱正性检验中取零。",
+        "preparer": "site-publication-05e1b1e1086d545958144afdfdd64c42b28ae45f",
+        "reviewer": "site-review-uleRKr1fEJkcs9VbJP2ux2j71XTSI7ochSzmFKz1kPI",
+        "source_sha256": "ba07077e9b1c8e9051827d9909ec95507117e5039e565c425b4bbff7c3323ed0",
+        "target_digest": "de5222a1f81820bd5c69d87ac34f1fb712c87de3aa38ae18af9c614fcc8be7df"
+      },
+      "source": {
+        "authors": [
+          "Wathek Chammam"
+        ],
+        "locator": "arXiv:2611.33244v1, Section 7, full Question 7.2, printed page 9 and PDF page 9. Definitions in Sections 1, 2 and 4.",
+        "path": "README.md",
+        "prior_credit": "Wathek Chammam posed all three clauses. The paragraph preceding Question 7.2 credits R. Sfaxi, reference 12, for the interval assertion. Proposition 4.2 and Theorem 7.1 of the preprint credit R. Sfaxi and F. Marcellán, reference 13, Proposition 4.2, for strict positive-definiteness at one and two. Chammam rules out positivity above five and at integers from three onward. The reported finite Hankel checks constrain specific exponents. The pinned Trureturing theorem gives a full formal solution of all three clauses. The full texts of references 12 and 13 and historical priority for the full answer have yet to be checked.",
+        "revision": "05e1b1e1086d545958144afdfdd64c42b28ae45f",
+        "sha256": "ba07077e9b1c8e9051827d9909ec95507117e5039e565c425b4bbff7c3323ed0"
+      },
+      "state": "ready",
+      "target_digest": "de5222a1f81820bd5c69d87ac34f1fb712c87de3aa38ae18af9c614fcc8be7df"
     }
   }
 }
