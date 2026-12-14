@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零阶矩为 0!/(4^0·0!)=1，一阶矩为零。",
+      "clause": "normalized-hermite-moments",
+      "conclusion": "对所有次数的矩逐项相同，故冻结的级数指定原题的同一个归一化泛函。上游声明的前两项给出相同的偶阶矩与奇阶矩。",
+      "definitions": "当 n=2k 时，自然数除法 n/2=k，阶乘转入实数后给出 (2k)!/(4^k k!)。当 n=2k+1 时，分支直接给零。单项式构成实多项式空间的基底，全部矩唯一确定实线性泛函。",
+      "dependencies": "采用自然数的奇偶分解、阶乘和实数强制转换。Solution.lean 第 7–23 行用上游定理的前两项做逐系数对齐。",
+      "hypotheses": "泛函固定为第 4 节的归一化 Hermite 泛函。每个阶乘与 4 的幂都为正，分母可除。k=0 使常数矩为一。",
+      "nonvacuity": "二阶矩为 1/2，四阶矩为 3/4。偶阶分支产生非零矩。",
+      "quantifiers": "论文公式覆盖每个自然数 k 的两类矩。Lean 对任意自然数 n 定义一个矩，按 n 模二分支。每个 n 唯一写成 2k 或 2k+1。",
+      "scope_and_credit": "README 第 19–22 行与 Target 第 6–10 行分别逐字命中。原文第 4 页第 4 节列归一化矩，并援引 Sfaxi 与 Marcellán 的式 (4.2)。 https://arxiv.org/pdf/2611.33244v1#page=4 https://github.com/the-omega-institute/trureturing/blob/36d08f2647d42bd3aa000dcbd533765ae16f0fcf/D5/S3/Analytic/ChammamHermiteIndex.lean#L331-L339",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "s=0 时级数为一，线性映射为 p↦p(0)。s=1 时 exp(log G_H)=G_H，所得为 H。",
+      "clause": "ordinary-real-cauchy-power",
+      "conclusion": "对所有 s，冻结的线性映射的普通矩级数为 exp(s log G_H)。Solution.lean 第 25–44 行利用 series_cauchyPower 和单项式基底外延性把该映射同上游幂逐点对齐。",
+      "definitions": "PowerSeries.mk 直接把第 n 阶矩作为 t^n 的系数。初始常数系数为一，故 logOf 给出零常数项的形式对数。s 倍对数的常数项仍为零，可代入形式指数。basisMonomials.constr 把第 n 个系数赋给 X^n，再作实线性延拓。",
+      "dependencies": "使用 Mathlib 的形式幂级数构造、形式对数、形式指数的代入和实多项式单项式基底。原文引理 2.1 给出普通卷积及形式指数，引理 2.3 给出实参数的对数矩缩放。",
+      "hypotheses": "所需归一化已由零阶矩给出。形式代入在每个次数只涉及有限项。Cauchy 幂的定义域包含所有实指数，集合定义另各自限制指数符号。",
+      "nonvacuity": "第 2 阶矩为 s/2，第 4 阶矩为 s(s+5)/8，可由形式展开得到并与论文式 (1) 前的系数相核。",
+      "quantifiers": "对每个实指数 s 和每个自然数 n 取第 n 个系数。线性延拓后可在任意实多项式上求值。",
+      "scope_and_credit": "README 第 25–28 行与 Target 第 12–19 行分别逐字命中。对应 Chammam 第 2 节引理 2.1 与 2.3。 https://arxiv.org/pdf/2611.33244v1#page=2 https://arxiv.org/pdf/2611.33244v1#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "s=0 时 H^0(p²)=p(0)²≥0，故 0 入集。s<0 时由指数条件排除。p=0 时不等式成立。",
+      "clause": "positivity-set-definition",
+      "conclusion": "对所有 s，冻结 positivitySet 的成员资格与论文第 1 页 I_p(H) 及上游 Ip 在对应线性映射下相同。",
+      "definitions": "集合谓词是对 p² 的非负性。Hs 是实线性映射，零多项式的测值恒为零。实一元多项式若处处非负，可由实因式分解写成平方和，故平方测试也保证对所有处处非负多项式取非负值。",
+      "dependencies": "依赖上一项的 Cauchy 幂对应和实序。Solution.lean 第 49–54 行用集合外延性对齐两侧。",
+      "hypotheses": "测试仅有非负实指数条件及全称平方不等式。集合定义本身给出成员资格，右端点由最后的等式确定。",
+      "nonvacuity": "指数 6 的 p=X²−3 给出 H^6(p²)=33/4−6·3+9=−3/4，故此指数不入集。",
+      "quantifiers": "给定任一实数 s，成员资格包含 s≥0，并检查每个实系数多项式 p，包含零多项式及任意次数。",
+      "scope_and_credit": "README 第 35–36 行与 Target 第 21–22 行分别逐字命中。第 1 页将集合记法承接自文献 [12, 13]。反例来自 Chammam 第 4 页例 4.1。 https://arxiv.org/pdf/2611.33244v1#page=1 https://arxiv.org/pdf/2611.33244v1#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "包含 0 保证上确界至少为 0。若套用同一构造的集合向上无界，其指数可为 +∞。",
+      "clause": "positivity-index-definition",
+      "conclusion": "该定义对应论文的正性指数。下文用 2 的成员资格和上界性辨认其确切值。",
+      "definitions": "强制转换保持实数序和有限端点。sSup 在扩展实数上表达论文的 Ind_p，允许同一一般定义处理无界集合。",
+      "dependencies": "使用实数到 EReal 的保序嵌入及 EReal 上的 sSup。Solution.lean 第 55–56 行借正性集合相等对齐上游 J。",
+      "hypotheses": "取上确界的数据是正性集合。H^0 的平方值给出至少一个成员，因而这里排除空集的上确界情形。",
+      "nonvacuity": "论文第 1 页给出 Dirac 泛函的无穷正性指数。冻结泛函依后续结论在有限实点 2 达界。",
+      "quantifiers": "对 I_p(H) 中的每个实指数 s 作实数到 EReal 的嵌入，再对整个像集取上确界。",
+      "scope_and_credit": "README 第 39 行与 Target 第 24–25 行分别逐字命中。上确界定义见 Chammam 第 1 页。 https://arxiv.org/pdf/2611.33244v1#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "s=0 由指数条件排除，也可取非零 p=X，得到 H^0(X²)=0。指数 2 纳入严格检验。",
+      "clause": "positive-definiteness-set-definition",
+      "conclusion": "成员资格对应原文 I_pd(H) 的正指数和严格正定性。",
+      "definitions": "严格不等式作用于平方的值。对 p=0 的蕴涵自动满足，对任意非零多项式仍须严格为正。一个正指数若满足这条谓词，对非零 p 可把严格不等式放宽，对零 p 用线性映射送零到零，故也属于 I_p(H)。",
+      "dependencies": "使用同一个 Cauchy 幂线性映射、实数严格序和多项式零值。Solution.lean 第 59–68 行用线性映射相等来传递上游严格谓词。",
+      "hypotheses": "指数下界采用严格不等式。多项式的非零假设只限定严格测试，无次数约束。",
+      "nonvacuity": "对任意 s，H^s(1)=1。指数 1 与 2 对全部非零平方的严格正定性已见论文援引的先前结果。",
+      "quantifiers": "给定实数 s，要求 s>0，并对每个实多项式 p 作蕴涵检查。只要 p≠0，就必须有 H^s(p²)>0。",
+      "scope_and_credit": "README 第 37–38 行与 Target 第 27–29 行分别逐字命中。原文定义见第 1 页，1 与 2 的先前结果见第 4 页命题 4.2 援引文献 [13]。 https://arxiv.org/pdf/2611.33244v1#page=1 https://arxiv.org/pdf/2611.33244v1#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "指数在闭区间的右端点达到，2 既是上确界也是最大值。",
+      "clause": "exact-index",
+      "conclusion": "上确界≤2 且≥2，因此恰为 2，直接回答第一问。上游 chammam_q7_2 第四项是 J hermiteFunctional = 2，Solution.lean 第 55–57 行将它传给冻结目标。",
+      "definitions": "Target 第一合取项以 EReal 的 2 与正性指数比较。由 I_p(H)=[0,2]，像集中任意 s 的嵌入都≤2，且 2 本身在像中。",
+      "dependencies": "数学依赖正性集合等式、实数嵌入的保序性及上确界的最小上界性质。上游第 274–283 行分别证明两向不等式。",
+      "hypotheses": "上界来自对每个实数 s>2 排除正性。下界来自指数 2 的严格正定以及零多项式的测值为零。",
+      "nonvacuity": "论文给 2≤Ind_p(H)≤5。固定声明缩紧到单一有限值，适用于全部实指数。",
+      "quantifiers": "第一问询问固定 H 的单个扩展实数值。计算上界时遍历全部 s∈I_p(H)，并用 s=2 给出达界成员。",
+      "scope_and_credit": "README 第 5 行第一问与 Target 第 33 行分别逐字命中。README 第 10 行第一个等式写明回答。提问归 Chammam，确切值的完整形式解答由固定 Trureturing 定理提供。 https://arxiv.org/pdf/2611.33244v1#page=9 https://github.com/the-omega-institute/trureturing/blob/36d08f2647d42bd3aa000dcbd533765ae16f0fcf/D5/S3/Analytic/ChammamHermiteIndex.lean#L274-L283",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "0 与 2 均在集合内。排除论证适用于任意靠近 2 的较大实指数，以及全部其他大于 2 的实指数。",
+      "clause": "positivity-interval",
+      "conclusion": "秩一变形对 Q 处处取非负值，并在变形参数 0≤t≤y²/C 上取至少 1/2。Beta(r,1−r) 平均等于 H(Q)，且该区间的 Beta 质量给出 H(Q)≥c y^(2r)，其中 c>0 与 y、k 无关。对每个 y 用偶 Hermite 多项式作归一化并选 k，使 H(Q)≤5y。因 2r<1，令 y 下降至零得矛盾。这给出上界，连同正向包含证明集合为闭区间，回答第二问。",
+      "definitions": "Set.Icc 0 2 包含两端。正向包含由 H^0 的点值与每个 0<s≤2 的严格平方正性给出。反向包含由定义中的 s≥0 和对全部 s>2 的排除给出。",
+      "dependencies": "上游第 103–116 行给正向包含，第 144–188 行给 5y 的上界，第 207–247 行用 Beta 变形给矛盾，第 265–272 行合并。Solution.lean 第 49–57 行传递集合等式。",
+      "hypotheses": "固定证明对任意 s>2 反设 u=H^s 正，令 r=1/s，得到 0<r<1/2。实 Cauchy 幂复合时指数相乘，故 u^r=H。令 C=1+u(X²)≥1，取 0<y<1 与证书 Q=(1+X²k)²+(Xyk)²。",
+      "nonvacuity": "1 和 2 属于正性集合。原文 2.1、2.3、2.5 的有限阶正 Hankel 行列式只给出对应阶数的测试结果。2.7 等处的负行列式可排除对应指数。",
+      "quantifiers": "集合相等意味着对每个 s∈ℝ 而言，s∈I_p(H) 当且仅当 0≤s≤2。若 a、b 在集合中且 a≤x≤b，则 0≤x≤2，故 x 也在其中。",
+      "scope_and_credit": "README 第 5 行的区间子问与 Target 第 34 行分别逐字命中，README 第 10 行列出闭区间。Chammam 在第 9 页将区间性断言归引给 R. Sfaxi 的文献 [12]，具体定理及假设待全文核实。固定 Trureturing 证明给出全部端点和实指数范围。 https://arxiv.org/pdf/2611.33244v1#page=9 https://github.com/the-omega-institute/trureturing/blob/36d08f2647d42bd3aa000dcbd533765ae16f0fcf/D5/S3/Analytic/ChammamHermiteIndex.lean#L207-L272 https://github.com/the-omega-institute/trureturing/blob/36d08f2647d42bd3aa000dcbd533765ae16f0fcf/Problems/chammam-2026-hermite-positivity-index.md",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "2 纳入且已单独处理。0 在严格集合外，H^0(X²)=0。只要 s>2，正性已经失败，严格正定也随之失败。",
+      "clause": "strict-positive-powers",
+      "conclusion": "0<s≤2 时严格正定。反过来，若 s>0 的幂严格正定，则它在所有平方上非负，故由 I_p(H)=[0,2] 得 s≤2。冻结的严格正定集等式连同另两项保留原问，并由同样的平方谓词确定全部正实指数。",
+      "definitions": "s=2 时，普通 Cauchy 卷积的积分表示对非零平方给出严格正值。其表示可写成符号对称的点值混合，正的径向密度与非零多项式只有有限实根保证严格性。0<s<2 时，以 H² 为输入并取 r=s/2，实幂复合与 Beta 平均给出 H^s。",
+      "dependencies": "上游第 74–96 行分别处理 2 与 (0,2)；第 285–307 行用正性集与两种严格性证明得到精确集合。Solution.lean 第 57–68 行传递该集合等式。",
+      "hypotheses": "对任意固定非零平方，变形值在参数 1 处严格为正，连续性给出靠近 1 的正值区间。其余参数处平方值非负，Beta 密度在 (0,1) 为正，因此平均严格为正。",
+      "nonvacuity": "1、2 是有先前结果的实例。Beta 论证也覆盖例如 1/2 的非整数指数和任意次数的非零多项式。",
+      "quantifiers": "全称范围为每个正实指数 s 以及每个非零实多项式 p。Set.Ioc 0 2 的成员条件为 0<s≤2，所以特别涵盖原文第三问的全部指数。",
+      "scope_and_credit": "README 第 5 行第三问的文字与 Target 第 35 行分别逐字命中，README 第 10 行列出严格正定集。指数 1、2 的先前结果由 Chammam 援引 Sfaxi 与 Marcellán 的命题 4.2。整个正实指数范围的形式证明见固定 Trureturing 定理。 https://arxiv.org/pdf/2611.33244v1#page=4 https://arxiv.org/pdf/2611.33244v1#page=9 https://github.com/the-omega-institute/trureturing/blob/36d08f2647d42bd3aa000dcbd533765ae16f0fcf/D5/S3/Analytic/ChammamHermiteIndex.lean#L285-L307 https://github.com/the-omega-institute/trureturing/blob/36d08f2647d42bd3aa000dcbd533765ae16f0fcf/Problems/chammam-2026-hermite-positivity-index.md",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1b76bb9876ab19861bdf18ad4d166d06d9ba1bba63213e11488ac1f078b86ee9",
+  "repository": "lean4human/L4H-20261214-123327-B428-ChammamHermitePositivityIndexQuestionSevenTwo",
+  "reviewer_operation": "site-review-uleRKr1fEJkcs9VbJP2ux2j71XTSI7ochSzmFKz1kPI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261214-123327-B428-ChammamHermitePositivityIndexQuestionSevenTwo，登记修订 1。review-context.json 与 review-envelope.json 的正文一致，冻结来源提交为 05e1b1e1086d545958144afdfdd64c42b28ae45f。登记快照及业务原稿的中英文标题、题面、来源、假设一致，作者、引文和先前归功也一致。冻结 README 的题目段落含同一英文标题、陈述、来源及假设。冻结 Target 与实施件 Target.lean 及两份 JSON 解码后的 leanStatement 按 UTF-8 字节一致，含末尾换行，SHA-256 与冻结坐标和实施清单一致。README 的 SHA-256 为 ba07077e9b1c8e9051827d9909ec95507117e5039e565c425b4bbff7c3323ed0。八组逐字片段均分别锚定冻结 README 与 Target。 \n\n本地 PDF 的 SHA-256 为 c36cf1eeefd74798ccc33b2f67f6a20d7d78c9910ff3de86f26a91f00ba5561e。首页作者栏为 Wathek Chammam，版本栏为 arXiv:2611.33244v1，2026 年 11 月 24 日。第 9 个 PDF 页面印刷页码为 9。第 7 节第 7.2 题在第 7.3 题前结束。将第 7.2 题的数学记号转写为 README 的 KaTeX、合并版面折行并保留 positive-definite 的连字符后，与 README 第 5 行引句一致。引句为「Question 7.2. What is the exact value of $\\operatorname{Ind}_p(H)$? Is $I_p(H)$ an interval, and is $H^\\lambda$ positive-definite for all $\\lambda\\in(0,2]$?」。第 7.4 题询问一般泛函的区间性，第 7.5 题询问达界情形。定义的原文分别见第 1 页的归一化、正性与严格正定性集合及上确界，第 2 页引理 2.1 的普通矩级数与 Cauchy 乘法，第 3 页引理 2.3 的实幂缩放，第 4 页第 4 节的全部 Hermite 矩。 https://arxiv.org/pdf/2611.33244v1#page=1 https://arxiv.org/pdf/2611.33244v1#page=2 https://arxiv.org/pdf/2611.33244v1#page=3 https://arxiv.org/pdf/2611.33244v1#page=4 https://arxiv.org/pdf/2611.33244v1#page=9\n\nChammam 是原题三问的提出者。其第 9 页在题前以「as asserted in [12]」转引 R. Sfaxi 2024 年的区间性断言。第 4 页命题 4.2 援引 R. Sfaxi 与 F. Marcellán 2025 年文献 [13] 的命题 4.2，给出指数 1、2 的严格正定性，第 9 页定理 7.1(i) 重述该结论。Chammam 排除整数指数 n≥3 和实数指数 s>5 的正性，并给出 2≤Ind_p(H)≤5。题前有限阶 Hankel 行列式对少数实指数提供证据，正的有限阶结果只覆盖所检阶数。文献 [12] 和 [13] 的完整定理条件及完整答案的历史优先权在所给材料中待独立核实。 https://arxiv.org/pdf/2611.33244v1#page=4 https://arxiv.org/pdf/2611.33244v1#page=9 https://arxiv.org/pdf/2611.33244v1#page=11 https://doi.org/10.1007/s00009-024-02636-x https://doi.org/10.1007/s40840-025-01923-4\n\n完整形式解答归于固定 Trureturing 提交 36d08f2647d42bd3aa000dcbd533765ae16f0fcf 的 D5.S3.Analytic.ChammamHermiteIndex.chammam_q7_2 第 331–339 行。声明先校准全部偶、奇阶矩，再给正性集合、指数及严格正定性集合，顺序为集合、指数、严格集合。Solution.lean 第 7–44 行使冻结级数及对每个实指数的 Cauchy 幂与上游对应，第 47–68 行按冻结顺序传递三个结论。冻结来源提交标识登记版本，Trureturing 提交标识所引的解答版本。这里的依据是所给文件及数学语义的静态核对。 https://github.com/the-omega-institute/trureturing/blob/36d08f2647d42bd3aa000dcbd533765ae16f0fcf/D5/S3/Analytic/ChammamHermiteIndex.lean#L331-L339 https://github.com/the-omega-institute/trureturing/blob/36d08f2647d42bd3aa000dcbd533765ae16f0fcf/Problems/chammam-2026-hermite-positivity-index.md\n\n格式据 Daugherty 6.2 保存的 request.json 及其实际响应核对。response.json 记 HTTP 200 和修订 2，after.json 记 HTTP 200 及修订 2 的 submitted 状态。同目录 disclosure.json 的审核回执记录 POST /api/v1/admin/problems/{id}/review、accepted 及 HTTP 200。该格式的 reading 下按 en、zh 放置 motivation、credit、contribution，值均为纯文本。proposal.clauses 只含 id、excerpt、lean_fragment，audit.clauses 按同一标识逐条给出 matches 及数学论证。参照请求的 audit.disposition 使用 supported。此处的本地审核坐标取当前冻结修订 1。",
+  "source_digest": "ba07077e9b1c8e9051827d9909ec95507117e5039e565c425b4bbff7c3323ed0",
+  "target_id": "proposition"
+}
