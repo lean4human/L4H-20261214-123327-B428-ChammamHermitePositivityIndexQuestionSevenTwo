@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-123327-B428-ChammamHermitePositivityIndexQuestionSevenTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "de5222a1f81820bd5c69d87ac34f1fb712c87de3aa38ae18af9c614fcc8be7df",
+      "source": {
+        "revision": "05e1b1e1086d545958144afdfdd64c42b28ae45f",
+        "path": "README.md",
+        "sha256": "ba07077e9b1c8e9051827d9909ec95507117e5039e565c425b4bbff7c3323ed0",
+        "authors": [
+          "Wathek Chammam"
+        ],
+        "locator": "arXiv:2611.33244v1, Section 7, full Question 7.2, printed page 9 and PDF page 9. Definitions in Sections 1, 2 and 4.",
+        "prior_credit": "Wathek Chammam posed all three clauses. The paragraph preceding Question 7.2 credits R. Sfaxi, reference 12, for the interval assertion. Proposition 4.2 and Theorem 7.1 of the preprint credit R. Sfaxi and F. Marcellán, reference 13, Proposition 4.2, for strict positive-definiteness at one and two. Chammam rules out positivity above five and at integers from three onward. The reported finite Hankel checks constrain specific exponents. The pinned Trureturing theorem gives a full formal solution of all three clauses. The full texts of references 12 and 13 and historical priority for the full answer have yet to be checked."
+      },
+      "reading": {
+        "en": {
+          "statement": "> Question 7.2. What is the exact value of $\\operatorname{Ind}_p(H)$? Is $I_p(H)$ an interval, and is $H^\\lambda$ positive-definite for all $\\lambda\\in(0,2]$?\n\nThe formalized answer gives the exact index, the entire positivity set, and the entire set of strictly positive-definite powers among positive real exponents.\n\n$$\n\\operatorname{Ind}_p(H)=2,\\qquad I_p(H)=[0,2],\\qquad I_{pd}(H)=(0,2].\n$$",
+          "title": "Chammam’s Question 7.2 on the Hermite positivity index",
+          "value": "For the fixed normalized Hermite functional, a single formal theorem gives the exact index and resolves both the interval and strict positive-definiteness questions over the real exponents."
+        },
+        "zh": {
+          "statement": "$\\operatorname{Ind}_p(H)$ 的确切值是多少？$I_p(H)$ 是区间吗？对每个 $\\lambda\\in(0,2]$，$H^\\lambda$ 都正定吗？\n\n原文\n\n> Question 7.2. What is the exact value of $\\operatorname{Ind}_p(H)$? Is $I_p(H)$ an interval, and is $H^\\lambda$ positive-definite for all $\\lambda\\in(0,2]$?\n\n形式化解答给出确切的正性指数、整个正性集合，以及正实指数中严格正定的整个集合。\n\n$$\n\\operatorname{Ind}_p(H)=2,\\qquad I_p(H)=[0,2],\\qquad I_{pd}(H)=(0,2].\n$$",
+          "title": "Chammam 第 7.2 题的 Hermite 正性指数",
+          "value": "针对固定的归一化 Hermite 泛函，同一定理给出确切的正性指数，并解答实指数的正性区间与严格正定性两问。"
+        }
+      }
+    }
+  }
 }
