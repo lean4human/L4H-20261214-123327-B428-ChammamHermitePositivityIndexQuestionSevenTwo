@@ -27,13 +27,17 @@ private theorem chammam_target_cauchyPower_eq (s : ℝ) :
     ChammamHermiteIndexTarget.cauchyPower s = (cauchyPower hermiteFunctional s).val := by
   apply (Polynomial.basisMonomials ℝ).ext
   intro n
-  rw [Polynomial.coe_basisMonomials, Polynomial.monomial_one_right_eq_X_pow]
+  have hBasis : Polynomial.basisMonomials ℝ n = (Polynomial.X : Polynomial ℝ) ^ n := by
+    rw [Polynomial.coe_basisMonomials]
+    change Polynomial.monomial n (1 : ℝ) = Polynomial.X ^ n
+    rw [Polynomial.monomial_one_right_eq_X_pow]
+  rw [hBasis]
   calc
     ChammamHermiteIndexTarget.cauchyPower s (Polynomial.X ^ n) =
         PowerSeries.coeff n ((PowerSeries.exp ℝ).subst
           (s • PowerSeries.logOf ChammamHermiteIndexTarget.series)) := by
-      simpa only [ChammamHermiteIndexTarget.cauchyPower, Polynomial.coe_basisMonomials,
-        Polynomial.monomial_one_right_eq_X_pow] using
+      rw [← hBasis]
+      simpa only [ChammamHermiteIndexTarget.cauchyPower] using
         ((Polynomial.basisMonomials ℝ).constr_basis ℝ (fun k =>
           PowerSeries.coeff k ((PowerSeries.exp ℝ).subst
             (s • PowerSeries.logOf ChammamHermiteIndexTarget.series))) n)
